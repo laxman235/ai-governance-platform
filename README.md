@@ -82,7 +82,7 @@ Client / AI Agent
 Spring Boot API
       |
       +-- Health API
-      +-- Agent Registry (planned)
+      +-- Agent Registry (implemented)
       +-- Policy Engine (planned)
       +-- Risk Engine (planned)
       +-- Approval Workflow (planned)
@@ -99,4 +99,21 @@ A hard policy violation must never be overridden by a human approval. Approval i
 
 ## Development status
 
-Foundation bootstrap is in progress. Agent registration, identity, policy evaluation, risk scoring, approvals, execution authorization, audit events, Kafka integration, and provider adapters are planned for subsequent milestones.
+Foundation bootstrap and the first Agent Registry milestone are implemented.
+
+### Agent Registry API
+
+All endpoints are under `/api/v1/agents`.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/agents` | Register an agent (starts in PENDING) |
+| GET | `/api/v1/agents?organizationId={uuid}` | List agents for an organization |
+| GET | `/api/v1/agents/{agentId}?organizationId={uuid}` | Get an agent within an organization |
+| PATCH | `/api/v1/agents/{agentId}/status` | Change lifecycle status |
+
+Registration requires `organizationId`, `name`, `provider`, and `modelName`. Duplicate names are rejected within an organization (case-insensitive). Retired agents cannot be reactivated.
+
+**Security note:** organization IDs are explicit request fields in this initial milestone. Authentication and deriving tenant identity from a trusted security principal are not implemented yet; do not expose these endpoints to untrusted networks until the Identity/Security milestone is complete.
+
+Policy evaluation, risk scoring, approvals, execution authorization, audit events, Kafka integration, and provider adapters are planned for subsequent milestones.
