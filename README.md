@@ -117,3 +117,8 @@ Registration requires `organizationId`, `name`, `provider`, and `modelName`. Dup
 **Security note:** organization IDs are explicit request fields in this initial milestone. Authentication and deriving tenant identity from a trusted security principal are not implemented yet; do not expose these endpoints to untrusted networks until the Identity/Security milestone is complete.
 
 Policy evaluation, risk scoring, approvals, execution authorization, audit events, Kafka integration, and provider adapters are planned for subsequent milestones.
+
+
+### Validation error responses
+
+Invalid agent registration or status-change payloads return HTTP 400 with a stable JSON error shape. Bean-validation failures include a `fieldErrors` object keyed by request field; malformed or unreadable JSON receives a safe generic message. Clients should use the HTTP status and field names rather than parse framework exception details.
