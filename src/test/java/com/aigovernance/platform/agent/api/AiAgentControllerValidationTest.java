@@ -36,6 +36,5 @@ class AiAgentControllerValidationTest {
                 .andExpect(jsonPath("$.message").value("Request validation failed"))
                 .andExpect(jsonPath("$.fieldErrors.name").exists())
                 .andExpect(jsonPath("$.fieldErrors.provider").exists());
-        }
     }
 }
